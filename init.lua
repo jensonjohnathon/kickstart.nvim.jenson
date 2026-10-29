@@ -334,7 +334,8 @@ require('lazy').setup({
       -- Viewer (WSL/Ubuntu mit WSLg): z.B. zathura
       vim.g.vimtex_view_method = 'zathura' -- Alternativen: "sioyek", "skim"(mac), "sumatrapdf"(win), "general"
       vim.g.vimtex_quickfix_mode = 0 -- Quickfix nur bei echten Fehlern, nicht bei Warnungen
-      -- optional: lokaler Leader in TeX-Buffern
+      -- Alle vimtex-Shortcuts unter <leader>x statt <localleader>l (kollidiert sonst mit <leader>l LSP)
+      vim.g.vimtex_mappings_prefix = '<leader>x'
     end,
   },
   {
@@ -472,6 +473,7 @@ require('lazy').setup({
         { '<leader>l', group = '[L]anguage / LSP', mode = { 'n', 'x' } },
         { '<leader>lc', group = '[C]odeforces' },
         { '<leader>n', group = '[N]otebook (Jupyter)', mode = { 'n', 'x' } },
+        { '<leader>x', group = 'La Te[X] (vimtex)', mode = { 'n', 'x' } },
       },
     },
   },
