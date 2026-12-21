@@ -1076,6 +1076,26 @@ require('lazy').setup({
         -- See :h blink-cmp-config-keymap for defining your own keymap
         preset = 'default',
 
+        -- Open completions directly from signature help with either arrow key.
+        ['<Up>'] = {
+          'select_prev',
+          function(cmp)
+            if cmp.is_menu_visible() or not cmp.is_signature_visible() then return end
+            cmp.hide_signature()
+            return cmp.show()
+          end,
+          'fallback',
+        },
+        ['<Down>'] = {
+          'select_next',
+          function(cmp)
+            if cmp.is_menu_visible() or not cmp.is_signature_visible() then return end
+            cmp.hide_signature()
+            return cmp.show()
+          end,
+          'fallback',
+        },
+
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
       },
@@ -1159,6 +1179,9 @@ require('lazy').setup({
       -- - sd'   - [S]urround [D]elete [']quotes
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require('mini.surround').setup()
+
+      -- Insert matching brackets and quotes while typing.
+      require('mini.pairs').setup { mappings = { ['`'] = false } }
 
       -- Simple and easy statusline.
       --  You could remove this setup call if you don't like it,
