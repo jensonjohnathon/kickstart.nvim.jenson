@@ -353,6 +353,16 @@ require('lazy').setup({
   {
     'tpope/vim-fugitive',
     cmd = 'Git',
+    keys = {
+      { '<leader>gs', '<cmd>Git<CR>', desc = 'Git [S]tatus' },
+      { '<leader>gc', '<cmd>Git commit<CR>', desc = 'Git [C]ommit' },
+      { '<leader>gd', '<cmd>Gdiffsplit<CR>', desc = 'Git [D]iff' },
+      { '<leader>gb', '<cmd>Git blame<CR>', desc = 'Git [B]lame' },
+      { '<leader>gl', '<cmd>Gclog<CR>', desc = 'Git [L]og' },
+      { '<leader>gf', '<cmd>Git fetch<CR>', desc = 'Git [F]etch' },
+      { '<leader>gp', '<cmd>Git pull --ff-only<CR>', desc = 'Git [P]ull (fast-forward only)' },
+      { '<leader>gP', '<cmd>Git push<CR>', desc = 'Git [P]ush' },
+    },
   },
   {
     'ThePrimeagen/harpoon',
@@ -467,6 +477,7 @@ require('lazy').setup({
 
       -- Document existing key chains
       spec = {
+        { '<leader>g', group = '[G]it' },
         { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
         { '<leader>t', group = '[T]oggle' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
